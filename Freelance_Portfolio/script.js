@@ -180,7 +180,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // --- Form Submission Simulation ---
+  // --- Form Submission Integration (FormSubmit) ---
   const contactForm = document.getElementById('contactForm');
   const submitBtn = document.getElementById('contactSubmitBtn');
 
@@ -196,8 +196,20 @@ document.addEventListener('DOMContentLoaded', () => {
       submitBtn.style.opacity = '0.8';
       submitBtn.disabled = true;
 
-      // Simulate API call
-      setTimeout(() => {
+      // Gather form data
+      const formData = new FormData(contactForm);
+
+      // Send to FormSubmit API (AJAX)
+      fetch("https://formsubmit.co/ajax/san.dept008@gmail.com", {
+        method: "POST",
+        headers: { 
+            'Accept': 'application/json'
+        },
+        body: formData
+      })
+      .then(response => response.json())
+      .then(data => {
+        // Success state
         submitBtn.innerHTML = 'Message Sent! ✓';
         submitBtn.style.background = '#10b981'; // Green
         submitBtn.style.color = '#ffffff';
@@ -212,7 +224,22 @@ document.addEventListener('DOMContentLoaded', () => {
           submitBtn.style.opacity = '1';
           submitBtn.disabled = false;
         }, 3000);
-      }, 1500);
+      })
+      .catch(error => {
+        console.error('Form submission error:', error);
+        // Error state
+        submitBtn.innerHTML = 'Error! Try Again';
+        submitBtn.style.background = '#ef4444'; // Red
+        submitBtn.style.color = '#ffffff';
+
+        // Revert button after 3 seconds
+        setTimeout(() => {
+          submitBtn.innerHTML = originalContent;
+          submitBtn.style.background = '';
+          submitBtn.style.opacity = '1';
+          submitBtn.disabled = false;
+        }, 3000);
+      });
     });
   }
 

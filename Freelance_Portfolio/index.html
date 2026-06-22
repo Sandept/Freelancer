@@ -662,26 +662,28 @@
             <div class="form-row">
               <div class="form-group">
                 <label class="form-label" for="contactName">Full Name</label>
-                <input type="text" class="form-input" id="contactName" placeholder="John Doe" required />
+                <input type="text" name="name" class="form-input" id="contactName" placeholder="John Doe" required />
               </div>
               <div class="form-group">
                 <label class="form-label" for="contactEmail">Email Address</label>
-                <input type="email" class="form-input" id="contactEmail" placeholder="john@example.com" required />
+                <input type="email" name="email" class="form-input" id="contactEmail" placeholder="john@example.com" required />
               </div>
             </div>
             <div class="form-group">
               <label class="form-label" for="contactSubject">Subject</label>
-              <input type="text" class="form-input" id="contactSubject" placeholder="Project Inquiry" />
+              <input type="text" name="_subject" class="form-input" id="contactSubject" placeholder="Project Inquiry" />
             </div>
             <div class="form-group">
               <label class="form-label" for="contactBudget">Budget Range</label>
-              <input type="text" class="form-input" id="contactBudget" placeholder="e.g., $500 - $2000" />
+              <input type="text" name="budget" class="form-input" id="contactBudget" placeholder="e.g., $500 - $2000" />
             </div>
             <div class="form-group">
               <label class="form-label" for="contactMessage">Tell us about your project</label>
-              <textarea class="form-textarea" id="contactMessage"
+              <textarea name="message" class="form-textarea" id="contactMessage"
                 placeholder="Describe your project, goals, and timeline..." required></textarea>
             </div>
+            <input type="hidden" name="_captcha" value="false">
+            <input type="text" name="_honey" style="display:none">
             <button type="submit" class="form-submit" id="contactSubmitBtn">
               Send Message
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
